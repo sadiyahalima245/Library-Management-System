@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LibraTech | Library Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+        <h2>📚 LibraTech</h2>
+        <p class="side-label">MAIN MENU</p>
+        <a href="#dashboard" class="active">▦ Dashboard</a>
+        <a href="#add-book">＋ Add Books</a>
+        <a href="#books">▤ Book Collection</a>
+
+        <div class="sidebar-bottom">
+            <p>Library Management System</p>
+            <small>Version 1.0</small>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Library Dashboard</h1>
+                <p>Manage your library collection efficiently.</p>
+            </div>
+            <span class="admin-tag">ADMIN PANEL</span>
+        </header>
+
+        <section id="dashboard" class="stats">
+            <div class="stat-card">
+                <span>Total Books</span>
+                <h2 id="totalBooks">0</h2>
+                <small>Books in collection</small>
+            </div>
+
+            <div class="stat-card">
+                <span>Available Books</span>
+                <h2 id="availableBooks">0</h2>
+                <small>Currently listed</small>
+            </div>
+
+            <div class="stat-card">
+                <span>Categories</span>
+                <h2 id="totalCategories">0</h2>
+                <small>Unique categories</small>
+            </div>
+        </section>
+
+        <section id="add-book" class="panel">
+            <div class="section-heading">
+                <div>
+                    <h2>Add New Book</h2>
+                    <p>Enter the details to register a new book.</p>
+                </div>
+            </div>
+
+            <form id="bookForm">
+                <div class="form-grid">
+                    <div>
+                        <label for="bookName">Book Title</label>
+                        <input type="text" id="bookName"
+                               placeholder="Enter book title" required>
+                    </div>
+
+                    <div>
+                        <label for="authorName">Author Name</label>
+                        <input type="text" id="authorName"
+                               placeholder="Enter author name" required>
+                    </div>
+
+                    <div>
+                        <label for="category">Category</label>
+                        <select id="category" required>
+                            <option value="">Select category</option>
+                            <option>Computer Science</option>
+                            <option>Science</option>
+                            <option>Mathematics</option>
+                            <option>Literature</option>
+                            <option>History</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="bookId">Book ID</label>
+                        <input type="text" id="bookId"
+                               placeholder="Example: BK101" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="primary-btn">
+                    + Add Book
+                </button>
+            </form>
+        </section>
+
+        <section id="books" class="panel">
+            <div class="section-heading collection-heading">
+                <div>
+                    <h2>Book Collection</h2>
+                    <p>View and manage all registered books.</p>
+                </div>
+                <input type="search" id="searchBook"
+                       placeholder="Search title or author...">
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>BOOK ID</th>
+                            <th>BOOK TITLE</th>
+                            <th>AUTHOR</th>
+                            <th>CATEGORY</th>
+                            <th>STATUS</th>
+                            <th>ACTION</th>
+                        </tr>
+                    </thead>
+                    <tbody id="bookList"></tbody>
+                </table>
+            </div>
+
+            <p id="emptyMessage" class="empty-message">
+                No books found. Add your first book above.
+            </p>
+        </section>
+
+        <footer>
+            LibraTech Library Management System © 2026
+        </footer>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
